@@ -108,7 +108,7 @@ const CalendarScreen: React.FC = () => {
             onAction={handleAddWorkout}
           />
         ) : (
-          <ScrollView>
+          <ScrollView style={styles.dayWorkoutsScroll}>
             {dayWorkouts.map((workout) => (
               <WorkoutCard
                 key={workout.id}
@@ -201,6 +201,9 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     fontWeight: '600',
   },
+  dayWorkoutsScroll: {
+    flex: 1,
+  },
   listContainer: {
     flex: 1,
   },
@@ -212,4 +215,5 @@ const styles = StyleSheet.create({
 });
 
 export default CalendarScreen;
+
 

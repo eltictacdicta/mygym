@@ -59,3 +59,4 @@ Ya tienes una suscripción activa a ExerciseDB en RapidAPI. Ahora solo necesitas
 
 **NO compartas tu clave de API públicamente** ni la subas a repositorios públicos de GitHub.
 
+

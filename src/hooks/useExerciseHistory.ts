@@ -62,3 +62,4 @@ export const useExerciseHistory = (exerciseId?: string) => {
   };
 };
 
+

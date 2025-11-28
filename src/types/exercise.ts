@@ -41,3 +41,4 @@ export interface ExerciseFilters {
   searchQuery?: string;
 }
 
+

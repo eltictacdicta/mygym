@@ -203,3 +203,4 @@ Para preguntas o soporte, contacta a través del repositorio de GitHub.
 
 Desarrollado con ❤️ usando React Native y Expo
 
+

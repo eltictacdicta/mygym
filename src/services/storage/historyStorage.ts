@@ -214,3 +214,4 @@ class HistoryStorage {
 
 export default new HistoryStorage();
 
+

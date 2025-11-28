@@ -16,7 +16,7 @@ const ExercisesLibraryScreen: React.FC = () => {
   const [filteredExercises, setFilteredExercises] = useState<LocalExercise[]>(exercises);
   const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
 
-  const bodyParts = ['CHEST', 'BACK', 'LEGS', 'SHOULDERS', 'ARMS', 'CORE'];
+  const bodyParts = ['chest', 'back', 'legs', 'shoulders', 'arms', 'cardio'];
 
   React.useEffect(() => {
     setFilteredExercises(exercises);
@@ -44,11 +44,7 @@ const ExercisesLibraryScreen: React.FC = () => {
   };
 
   const handleAddFromApi = () => {
-    navigation.navigate('ExerciseSearch', {
-      onSelect: (exerciseId: string) => {
-        navigation.goBack();
-      },
-    });
+    navigation.navigate('ExerciseSearch', {} as any);
   };
 
   const handleExercisePress = (exerciseId: string) => {
@@ -65,22 +61,16 @@ const ExercisesLibraryScreen: React.FC = () => {
       />
       
       <View style={styles.filtersContainer}>
-        <FlatList
-          horizontal
-          data={bodyParts}
-          keyExtractor={(item) => item}
-          renderItem={({ item }) => (
-            <Chip
-              selected={selectedFilter === item}
-              onPress={() => handleFilterByBodyPart(item)}
-              style={styles.filterChip}
-            >
-              {item}
-            </Chip>
-          )}
-          showsHorizontalScrollIndicator={false}
-          contentContainerStyle={styles.filtersContent}
-        />
+        {bodyParts.map((item) => (
+          <Chip
+            key={item}
+            selected={selectedFilter === item}
+            onPress={() => handleFilterByBodyPart(item)}
+            style={styles.filterChip}
+          >
+            {item.toUpperCase()}
+          </Chip>
+        ))}
       </View>
       
       {filteredExercises.length === 0 ? (
@@ -129,8 +119,8 @@ const styles = StyleSheet.create({
   },
   filtersContainer: {
     marginBottom: 8,
-  },
-  filtersContent: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     paddingHorizontal: 16,
   },
   filterChip: {
@@ -147,4 +137,5 @@ const styles = StyleSheet.create({
 });
 
 export default ExercisesLibraryScreen;
+
 

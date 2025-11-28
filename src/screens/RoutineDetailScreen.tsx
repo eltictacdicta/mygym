@@ -322,10 +322,11 @@ const styles = StyleSheet.create({
   },
   exerciseInputs: {
     flexDirection: 'row',
-    gap: 8,
+    justifyContent: 'space-between',
   },
   smallInput: {
     flex: 1,
+    marginHorizontal: 4,
   },
   addExerciseButton: {
     marginBottom: 16,
@@ -350,14 +351,16 @@ const styles = StyleSheet.create({
   colorsGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 12,
     marginBottom: 16,
   },
   colorChip: {
     width: 60,
     height: 40,
+    marginRight: 12,
+    marginBottom: 12,
   },
 });
 
 export default RoutineDetailScreen;
+
 

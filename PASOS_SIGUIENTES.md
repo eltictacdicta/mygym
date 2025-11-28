@@ -119,3 +119,4 @@ Tu aplicación MyGym está completamente funcional y lista para usar.
 
 **¿Alguna duda? Revisa la documentación o pregunta lo que necesites.**
 
+

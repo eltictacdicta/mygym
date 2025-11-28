@@ -265,3 +265,4 @@ La aplicación está lista para usar y puede ser compilada para Android, iOS o W
 
 **Desarrollado con ❤️ usando React Native, TypeScript y Expo**
 
+

@@ -49,7 +49,9 @@ class ExerciseDbApi {
   // Obtener ejercicios por parte del cuerpo
   async getExercisesByBodyPart(bodyPart: string): Promise<Exercise[]> {
     try {
-      const response = await this.client.get('/exercises/bodyPart/' + encodeURIComponent(bodyPart));
+      // La API espera el formato en minúsculas y con espacios como %20
+      const formattedBodyPart = bodyPart.toLowerCase().replace(/_/g, ' ');
+      const response = await this.client.get('/exercises/bodyPart/' + encodeURIComponent(formattedBodyPart));
       return response.data;
     } catch (error) {
       console.error('Error fetching exercises by body part:', error);

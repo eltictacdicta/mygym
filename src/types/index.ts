@@ -8,11 +8,10 @@ export * from './history';
 export type RootStackParamList = {
   MainTabs: undefined;
   WorkoutDetail: { workoutId?: string; date?: string; routineId?: string };
-  ExerciseSearch: { onSelect: (exerciseId: string) => void };
+  ExerciseSearch: undefined;
   ExerciseDetail: { exerciseId: string };
   ExerciseHistory: { exerciseId: string };
   RoutineDetail: { routineId?: string };
-  AddExerciseToWorkout: { workoutId: string };
 };
 
 export type MainTabsParamList = {
@@ -38,4 +37,5 @@ export interface CalendarMarking {
 export interface CalendarMarkings {
   [date: string]: CalendarMarking;
 }
+
 

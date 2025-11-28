@@ -58,9 +58,8 @@ const ExerciseSearchScreen: React.FC = () => {
       setSavedExercises(new Set(savedExercises).add(exercise.exerciseId));
       Alert.alert('Éxito', 'Ejercicio guardado en tu biblioteca');
       
-      if (route.params?.onSelect) {
-        route.params.onSelect(exercise.exerciseId);
-      }
+      // Navegar de vuelta después de guardar
+      navigation.goBack();
     } catch (err) {
       Alert.alert('Error', 'No se pudo guardar el ejercicio');
     }
@@ -124,20 +123,17 @@ const ExerciseSearchScreen: React.FC = () => {
         <Text variant="bodyMedium" style={styles.filtersTitle}>
           Filtrar por parte del cuerpo:
         </Text>
-        <FlatList
-          horizontal
-          data={bodyParts}
-          keyExtractor={(item) => item}
-          renderItem={({ item }) => (
+          <View style={styles.chipsRow}>
+          {bodyParts.map((item) => (
             <Chip
+              key={item}
               onPress={() => handleFilterByBodyPart(item)}
               style={styles.filterChip}
             >
-              {item}
+              {item.toUpperCase()}
             </Chip>
-          )}
-          showsHorizontalScrollIndicator={false}
-        />
+          ))}
+        </View>
       </View>
       
       {error && (
@@ -194,8 +190,13 @@ const styles = StyleSheet.create({
     marginBottom: 8,
     fontWeight: '600',
   },
+  chipsRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
   filterChip: {
     marginRight: 8,
+    marginBottom: 8,
   },
   errorContainer: {
     padding: 16,
@@ -232,4 +233,5 @@ const styles = StyleSheet.create({
 });
 
 export default ExerciseSearchScreen;
+
 
