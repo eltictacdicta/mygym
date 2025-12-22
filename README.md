@@ -59,58 +59,51 @@ npm run ios
 npm run web
 ```
 
-## 📲 Compilar APK/AAB para distribución
+## 📲 Compilar APK (sin cuenta de Expo)
 
 ### Requisitos previos
-1. Instalar EAS CLI globalmente:
+- **Android Studio** instalado con el SDK de Android
+- **Java JDK 17+** instalado
+
+### Compilar APK Release
+
+**Paso 1:** Generar el proyecto nativo (solo la primera vez o si cambias dependencias):
 ```bash
-npm install -g eas-cli
+npm run prebuild
 ```
 
-2. Iniciar sesión en Expo:
+**Paso 2:** Compilar el APK:
 ```bash
-eas login
+npm run build:apk
 ```
 
-3. Configurar el proyecto (solo la primera vez):
-```bash
-eas build:configure
+**Ubicación del APK generado:**
+```
+android/app/build/outputs/apk/release/app-release.apk
 ```
 
-### Compilar APK para Android (pruebas)
-Genera un APK que puedes instalar directamente en dispositivos Android:
+### Compilar APK Debug (para desarrollo)
 ```bash
-npm run build:android
-```
-O directamente:
-```bash
-eas build -p android --profile preview
+npm run build:apk:debug
 ```
 
-### Compilar AAB para Google Play Store (producción)
-Genera un Android App Bundle para subir a la Play Store:
+### Comandos manuales equivalentes
 ```bash
-npm run build:production:android
-```
-O directamente:
-```bash
-eas build -p android --profile production
+# Generar proyecto nativo
+npx expo prebuild --platform android --clean
+
+# Compilar release
+cd android
+./gradlew.bat assembleRelease   # Windows
+./gradlew assembleRelease       # Mac/Linux
 ```
 
-### Compilar para iOS
-```bash
-npm run build:ios
-```
+### Solución de problemas
 
-### Compilación local (sin servidores de Expo)
-Si prefieres compilar en tu máquina local:
-```bash
-eas build -p android --profile preview --local
+Si aparece error de SDK no encontrado, crea el archivo `android/local.properties`:
+```properties
+sdk.dir=C:\\Users\\TU_USUARIO\\AppData\\Local\\Android\\Sdk
 ```
-> Nota: Requiere tener instalado Android Studio y el SDK de Android.
-
-### Descargar el APK
-Una vez completada la compilación, EAS te proporcionará un enlace para descargar el APK/AAB.
 
 ## 🏗️ Estructura del proyecto
 
