@@ -1,21 +1,37 @@
-// Tipos basados en la API de ExerciseDB
+// Tipos basados en free-exercise-db (GitHub)
+// Repositorio: https://github.com/yuhonas/free-exercise-db
+// Licencia: CC0 (Dominio Público)
+
+// Estructura del JSON de free-exercise-db
+export interface FreeExerciseDbItem {
+  id: string;
+  name: string;
+  force: string | null;
+  level: 'beginner' | 'intermediate' | 'expert';
+  mechanic: string | null;
+  equipment: string | null;
+  primaryMuscles: string[];
+  secondaryMuscles: string[];
+  instructions: string[];
+  category: string;
+  images: string[];
+}
+
+// Ejercicio normalizado para la app (compatible con el resto del código)
 export interface Exercise {
   exerciseId: string;
   name: string;
   imageUrl: string;
   equipments: string[];
   bodyParts: string[];
-  gender: 'male' | 'female';
-  exerciseType: string;
   targetMuscles: string[];
   secondaryMuscles: string[];
-  videoUrl?: string;
-  keywords: string[];
-  overview: string;
   instructions: string[];
-  exerciseTips: string[];
-  variations: string[];
-  relatedExerciseIds: string[];
+  level: 'beginner' | 'intermediate' | 'expert';
+  force?: string | null;
+  mechanic?: string | null;
+  category: string;
+  images: string[];
   // Campo adicional para saber si está guardado localmente
   savedLocally?: boolean;
   savedAt?: string; // ISO date string
@@ -31,6 +47,9 @@ export interface LocalExercise {
   targetMuscles: string[];
   secondaryMuscles: string[];
   instructions: string[];
+  level: 'beginner' | 'intermediate' | 'expert';
+  category: string;
+  images: string[];
   savedAt: string;
 }
 

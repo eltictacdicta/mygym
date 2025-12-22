@@ -1,4 +1,5 @@
 // Ejercicio en una rutina (plantilla sin peso específico)
+// Las alternativas se obtienen de la configuración global (exerciseAlternatives.ts)
 export interface RoutineExercise {
   exerciseId: string;
   exerciseName: string;

@@ -5,5 +5,6 @@ export { useWorkouts } from './useWorkouts';
 export { useRoutines } from './useRoutines';
 export { useExerciseHistory } from './useExerciseHistory';
 export { useLastRecord } from './useLastRecord';
+export { useAlternatives } from './useAlternatives';
 
 

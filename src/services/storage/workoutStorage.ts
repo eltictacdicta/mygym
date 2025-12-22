@@ -63,11 +63,18 @@ class WorkoutStorage {
   // Guardar un entrenamiento
   async saveWorkout(workoutInput: WorkoutInput, workoutId?: string): Promise<Workout> {
     const now = new Date().toISOString();
+    const existingWorkout = workoutId ? await this.getWorkoutById(workoutId) : null;
+    
     const workout: Workout = {
       id: workoutId || `workout_${Date.now()}`,
-      ...workoutInput,
+      date: workoutInput.date,
+      routineId: workoutInput.routineId,
+      routineName: workoutInput.routineName,
+      exercises: workoutInput.exercises,
+      duration: workoutInput.duration,
+      notes: workoutInput.notes,
       completed: workoutInput.completed ?? false,
-      createdAt: workoutId ? (await this.getWorkoutById(workoutId))?.createdAt || now : now,
+      createdAt: existingWorkout?.createdAt || now,
       updatedAt: now,
     };
 

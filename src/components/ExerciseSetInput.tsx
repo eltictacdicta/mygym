@@ -61,6 +61,7 @@ const ExerciseSetInput: React.FC<ExerciseSetInputProps> = ({
             mode="outlined"
             dense
             style={styles.input}
+            contentStyle={styles.inputContent}
           />
         </View>
         
@@ -135,9 +136,14 @@ const styles = StyleSheet.create({
   inputContainer: {
     flex: 1,
     marginHorizontal: 4,
+    minWidth: 80,
   },
   input: {
     backgroundColor: 'white',
+    fontSize: 14,
+  },
+  inputContent: {
+    paddingHorizontal: 8,
   },
   actions: {
     flexDirection: 'row',

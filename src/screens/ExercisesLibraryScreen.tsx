@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { View, StyleSheet, FlatList } from 'react-native';
-import { Searchbar, FAB, Chip } from 'react-native-paper';
+import { View, StyleSheet, FlatList, Alert } from 'react-native';
+import { Searchbar, FAB, Chip, Menu, IconButton } from 'react-native-paper';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RootStackParamList, LocalExercise } from '../types';
@@ -11,12 +11,21 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const ExercisesLibraryScreen: React.FC = () => {
   const navigation = useNavigation<NavigationProp>();
-  const { exercises, loading, searchLocal, filterByBodyPart } = useExercises();
+  const { exercises, loading, searchLocal, filterByBodyPart, canDeleteExercise, deleteExerciseWithValidation, loadExercises } = useExercises();
   const [searchQuery, setSearchQuery] = useState('');
   const [filteredExercises, setFilteredExercises] = useState<LocalExercise[]>(exercises);
   const [selectedFilter, setSelectedFilter] = useState<string | null>(null);
+  const [menuVisible, setMenuVisible] = useState<string | null>(null);
 
-  const bodyParts = ['chest', 'back', 'legs', 'shoulders', 'arms', 'cardio'];
+  // Filtros en español
+  const bodyParts = [
+    { key: 'chest', label: 'Pecho' },
+    { key: 'back', label: 'Espalda' },
+    { key: 'legs', label: 'Piernas' },
+    { key: 'shoulders', label: 'Hombros' },
+    { key: 'arms', label: 'Brazos' },
+    { key: 'abs', label: 'Abdomen' },
+  ];
 
   React.useEffect(() => {
     setFilteredExercises(exercises);
@@ -51,6 +60,81 @@ const ExercisesLibraryScreen: React.FC = () => {
     navigation.navigate('ExerciseDetail', { exerciseId });
   };
 
+  const handleDeleteExercise = async (exercise: LocalExercise) => {
+    setMenuVisible(null);
+    
+    const check = await canDeleteExercise(exercise.exerciseId);
+    
+    if (!check.canDelete) {
+      Alert.alert(
+        'No se puede eliminar',
+        check.reason || 'Este ejercicio no puede ser eliminado.',
+        [{ text: 'Entendido' }]
+      );
+      return;
+    }
+
+    Alert.alert(
+      'Eliminar ejercicio',
+      `¿Estás seguro de que quieres eliminar "${exercise.name}"?`,
+      [
+        { text: 'Cancelar', style: 'cancel' },
+        {
+          text: 'Eliminar',
+          style: 'destructive',
+          onPress: async () => {
+            const result = await deleteExerciseWithValidation(exercise.exerciseId);
+            if (result.success) {
+              // Actualizar la lista filtrada
+              setFilteredExercises(prev => prev.filter(e => e.exerciseId !== exercise.exerciseId));
+              Alert.alert('Éxito', result.message);
+            } else {
+              Alert.alert('Error', result.message);
+            }
+          },
+        },
+      ]
+    );
+  };
+
+  const renderExerciseItem = ({ item }: { item: LocalExercise }) => (
+    <View style={styles.exerciseItemContainer}>
+      <View style={styles.exerciseCardWrapper}>
+        <ExerciseCard
+          exercise={item}
+          onPress={() => handleExercisePress(item.exerciseId)}
+        />
+      </View>
+      <Menu
+        visible={menuVisible === item.exerciseId}
+        onDismiss={() => setMenuVisible(null)}
+        anchor={
+          <IconButton
+            icon="dots-vertical"
+            size={24}
+            onPress={() => setMenuVisible(item.exerciseId)}
+            style={styles.menuButton}
+          />
+        }
+      >
+        <Menu.Item
+          onPress={() => {
+            setMenuVisible(null);
+            handleExercisePress(item.exerciseId);
+          }}
+          title="Ver detalle"
+          leadingIcon="eye"
+        />
+        <Menu.Item
+          onPress={() => handleDeleteExercise(item)}
+          title="Eliminar"
+          leadingIcon="delete"
+          titleStyle={{ color: '#c62828' }}
+        />
+      </Menu>
+    </View>
+  );
+
   return (
     <View style={styles.container}>
       <Searchbar
@@ -63,12 +147,12 @@ const ExercisesLibraryScreen: React.FC = () => {
       <View style={styles.filtersContainer}>
         {bodyParts.map((item) => (
           <Chip
-            key={item}
-            selected={selectedFilter === item}
-            onPress={() => handleFilterByBodyPart(item)}
+            key={item.key}
+            selected={selectedFilter === item.key}
+            onPress={() => handleFilterByBodyPart(item.key)}
             style={styles.filterChip}
           >
-            {item.toUpperCase()}
+            {item.label}
           </Chip>
         ))}
       </View>
@@ -79,31 +163,26 @@ const ExercisesLibraryScreen: React.FC = () => {
           title="Sin ejercicios"
           message={
             exercises.length === 0
-              ? 'Aún no has guardado ningún ejercicio. Busca en la API para agregar ejercicios.'
+              ? 'Aún no has guardado ningún ejercicio. Explora la biblioteca para agregar ejercicios.'
               : 'No se encontraron ejercicios con ese criterio'
           }
-          actionLabel={exercises.length === 0 ? 'Buscar ejercicios' : undefined}
+          actionLabel={exercises.length === 0 ? 'Explorar ejercicios' : undefined}
           onAction={exercises.length === 0 ? handleAddFromApi : undefined}
         />
       ) : (
         <FlatList
           data={filteredExercises}
           keyExtractor={(item) => item.exerciseId}
-          renderItem={({ item }) => (
-            <ExerciseCard
-              exercise={item}
-              onPress={() => handleExercisePress(item.exerciseId)}
-            />
-          )}
+          renderItem={renderExerciseItem}
           contentContainerStyle={styles.listContent}
         />
       )}
       
       <FAB
-        icon="cloud-search"
+        icon="magnify"
         style={styles.fab}
         onPress={handleAddFromApi}
-        label="Buscar en API"
+        label="Explorar ejercicios"
       />
     </View>
   );
@@ -125,9 +204,20 @@ const styles = StyleSheet.create({
   },
   filterChip: {
     marginRight: 8,
+    marginBottom: 8,
   },
   listContent: {
     paddingBottom: 80,
+  },
+  exerciseItemContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  exerciseCardWrapper: {
+    flex: 1,
+  },
+  menuButton: {
+    marginRight: 8,
   },
   fab: {
     position: 'absolute',

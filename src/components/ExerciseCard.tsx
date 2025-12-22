@@ -30,15 +30,34 @@ const ExerciseCard: React.FC<ExerciseCardProps> = ({ exercise, onPress }) => {
             {exercise.name}
           </Text>
           <View style={styles.chipsContainer}>
-            {exercise.bodyParts.slice(0, 2).map((part, index) => (
-              <Chip key={index} style={styles.chip} compact>
-                {part}
+            {exercise.targetMuscles.slice(0, 2).map((muscle, index) => (
+              <Chip 
+                key={index} 
+                style={styles.chip} 
+                textStyle={styles.chipText}
+                compact
+              >
+                {muscle}
               </Chip>
             ))}
+            {exercise.level && (
+              <Chip 
+                style={[
+                  styles.chip, 
+                  styles.levelChip,
+                  exercise.level === 'beginner' && styles.levelBeginner,
+                  exercise.level === 'intermediate' && styles.levelIntermediate,
+                  exercise.level === 'expert' && styles.levelExpert,
+                ]} 
+                compact
+              >
+                {exercise.level === 'beginner' ? '🟢' : exercise.level === 'intermediate' ? '🟡' : '🔴'}
+              </Chip>
+            )}
           </View>
-          {exercise.targetMuscles.length > 0 && (
+          {exercise.equipments && exercise.equipments.length > 0 && (
             <Text variant="bodySmall" style={styles.muscles} numberOfLines={1}>
-              {exercise.targetMuscles.join(', ')}
+              {exercise.equipments.join(', ')}
             </Text>
           )}
         </View>
@@ -91,10 +110,24 @@ const styles = StyleSheet.create({
   chip: {
     marginRight: 4,
     marginBottom: 4,
-    height: 24,
+  },
+  chipText: {
+    fontSize: 11,
   },
   muscles: {
     color: '#666',
+  },
+  levelChip: {
+    minWidth: 30,
+  },
+  levelBeginner: {
+    backgroundColor: '#e8f5e9',
+  },
+  levelIntermediate: {
+    backgroundColor: '#fff8e1',
+  },
+  levelExpert: {
+    backgroundColor: '#ffebee',
   },
 });
 

@@ -2,32 +2,11 @@
 
 ## ✅ Proyecto Completado
 
-La aplicación MyGym está 100% lista. Ahora solo necesitas configurar tu clave de API y ejecutarla.
+La aplicación MyGym está 100% lista. **Ya no necesitas configurar ninguna API key.**
 
 ---
 
-## 📝 Paso 1: Obtener tu clave de RapidAPI
-
-Ya tienes una suscripción activa a ExerciseDB. Ahora necesitas tu clave:
-
-### Opción más rápida:
-
-1. **Abre este enlace:** https://rapidapi.com/ascendapi/api/exercisedb-api1
-
-2. **Inicia sesión** en RapidAPI
-
-3. **Busca "Code Snippets"** en el centro de la página
-
-4. **Copia el valor de `X-RapidAPI-Key`** que verás en el código de ejemplo
-
-5. **Pega tu clave aquí:** `src/config/api.config.ts`
-   ```typescript
-   export const RAPIDAPI_KEY = 'TU_CLAVE_AQUI';
-   ```
-
----
-
-## 🚀 Paso 2: Ejecutar la aplicación
+## 🚀 Paso 1: Ejecutar la aplicación
 
 ```bash
 # En la terminal, ejecuta:
@@ -41,10 +20,10 @@ Luego presiona:
 
 ---
 
-## 📱 Paso 3: Primer uso
+## 📱 Paso 2: Primer uso
 
-### 1. Agrega ejercicios
-- Ve a **Ejercicios** → **Buscar en API**
+### 1. Explora los ejercicios
+- Ve a **Ejercicios** → **Explorar ejercicios**
 - Busca ejercicios como "bench press", "squat", "deadlift"
 - Guárdalos en tu biblioteca
 
@@ -65,19 +44,24 @@ Luego presiona:
 
 ---
 
-## 📚 Documentación disponible
+## 📚 Base de datos de ejercicios
 
-- **`GUIA_INICIO_RAPIDO.md`** - Tutorial paso a paso
-- **`COMO_OBTENER_TU_CLAVE_API.md`** - Instrucciones detalladas de la API
-- **`RESUMEN_PROYECTO.md`** - Resumen completo del proyecto
-- **`README.md`** - Documentación técnica completa
+La app usa **free-exercise-db**, una base de datos gratuita con:
+
+- ✅ **800+ ejercicios** con imágenes
+- ✅ **Sin autenticación** - No necesitas API key
+- ✅ **Licencia CC0** - Dominio público
+- ✅ **Caché local** - Funciona offline después de la primera carga
+- ✅ **Actualización automática** - Cada 24 horas
+
+Repositorio: https://github.com/yuhonas/free-exercise-db
 
 ---
 
 ## 🎯 Características principales
 
 ✅ **Calendario** - Programa tus entrenamientos
-✅ **Ejercicios** - 11,000+ ejercicios disponibles
+✅ **Ejercicios** - 800+ ejercicios disponibles (gratuitos)
 ✅ **Rutinas** - Crea y reutiliza rutinas
 ✅ **Historial** - Ve tu progreso histórico
 ✅ **Recomendaciones** - Sugiere último peso usado
@@ -94,15 +78,12 @@ npm install
 npm start
 ```
 
-### No encuentro mi clave de API
-1. Ve a: https://rapidapi.com/ascendapi/api/exercisedb-api1
-2. Busca "Code Snippets" o "Test Endpoint"
-3. Ahí verás tu `X-RapidAPI-Key`
+### Los ejercicios no cargan
+- Verifica tu conexión a internet (solo para la primera carga)
+- Después de la primera carga, los datos se cachean localmente
 
-### ¿Puedo usar la app sin la API?
-Sí, pero no podrás buscar nuevos ejercicios. Puedes:
-- Agregar ejercicios manualmente
-- Usar solo los ejercicios que ya tengas guardados
+### ¿Puedo usar la app sin internet?
+Sí, después de la primera carga los ejercicios se guardan localmente.
 
 ---
 
@@ -111,12 +92,10 @@ Sí, pero no podrás buscar nuevos ejercicios. Puedes:
 Tu aplicación MyGym está completamente funcional y lista para usar.
 
 **Próximos pasos:**
-1. ✅ Configura tu clave de API
-2. ✅ Ejecuta `npm start`
+1. ✅ Ejecuta `npm start`
+2. ✅ Explora los ejercicios disponibles
 3. ✅ ¡Comienza a entrenar! 💪
 
 ---
 
 **¿Alguna duda? Revisa la documentación o pregunta lo que necesites.**
-
-

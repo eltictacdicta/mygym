@@ -8,6 +8,7 @@ import ExerciseSearchScreen from '../screens/ExerciseSearchScreen';
 import ExerciseDetailScreen from '../screens/ExerciseDetailScreen';
 import ExerciseHistoryScreen from '../screens/ExerciseHistoryScreen';
 import RoutineDetailScreen from '../screens/RoutineDetailScreen';
+import ExercisePreviewScreen from '../screens/ExercisePreviewScreen';
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
@@ -61,6 +62,14 @@ const AppNavigator: React.FC = () => {
             headerShown: true,
             title: 'Rutina',
             presentation: 'modal',
+          }}
+        />
+        <Stack.Screen
+          name="ExercisePreview"
+          component={ExercisePreviewScreen}
+          options={{
+            headerShown: true,
+            title: 'Vista Previa',
           }}
         />
       </Stack.Navigator>

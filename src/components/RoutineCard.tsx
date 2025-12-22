@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   chip: {
-    height: 24,
+    marginRight: 4,
   },
   exercisesList: {
     marginTop: 4,

@@ -1,7 +1,11 @@
 import axios, { AxiosInstance } from 'axios';
 import { Exercise } from '../../types';
 import exerciseStorage from '../storage/exerciseStorage';
-import { RAPIDAPI_KEY, RAPIDAPI_HOST, API_BASE_URL } from '../../config/api.config';
+
+// Configuración legacy - Ya no se usa (reemplazado por free-exercise-db)
+const RAPIDAPI_KEY = 'NOT_REQUIRED';
+const RAPIDAPI_HOST = 'exercisedb.p.rapidapi.com';
+const API_BASE_URL = 'https://exercisedb.p.rapidapi.com';
 
 class ExerciseDbApi {
   private client: AxiosInstance;
@@ -18,8 +22,9 @@ class ExerciseDbApi {
   }
 
   // Verificar si la API está configurada
+  // Siempre devuelve false porque ya no se usa
   isConfigured(): boolean {
-    return RAPIDAPI_KEY !== 'YOUR_RAPIDAPI_KEY';
+    return false;
   }
 
   // Obtener todos los ejercicios (con paginación)

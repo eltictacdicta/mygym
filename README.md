@@ -6,7 +6,7 @@ MyGym es una aplicación móvil desarrollada con React Native y Expo que te perm
 
 - **Calendario de entrenamientos**: Vista mensual y lista de entrenamientos programados
 - **Biblioteca de ejercicios**: Guarda tus ejercicios favoritos localmente
-- **Integración con ExerciseDB API**: Busca y agrega ejercicios desde una base de datos de 11,000+ ejercicios
+- **Biblioteca de 800+ ejercicios**: Base de datos gratuita sin autenticación (free-exercise-db)
 - **Rutinas personalizadas**: Crea rutinas predefinidas para reutilizar en tus entrenamientos
 - **Historial de progreso**: Visualiza tu progreso en cada ejercicio con estadísticas detalladas
 - **Recomendaciones inteligentes**: El sistema sugiere el último peso usado al agregar un ejercicio
@@ -20,7 +20,7 @@ MyGym es una aplicación móvil desarrollada con React Native y Expo que te perm
 - **React Native Paper** para UI/UX
 - **React Navigation** para navegación
 - **AsyncStorage** para persistencia local
-- **ExerciseDB API** para base de datos de ejercicios
+- **free-exercise-db** para base de datos de ejercicios (sin API key)
 - **date-fns** para manejo de fechas
 - **react-native-calendars** para vista de calendario
 
@@ -37,12 +37,7 @@ cd mygym
 npm install
 ```
 
-3. Configura la API de ExerciseDB (opcional):
-   - Regístrate en [RapidAPI](https://rapidapi.com/ascendapi/api/exercisedb-api1)
-   - Obtén tu clave de API
-   - Edita `src/services/api/exerciseDbApi.ts` y reemplaza `YOUR_RAPIDAPI_KEY` con tu clave
-
-4. Inicia la aplicación:
+3. Inicia la aplicación:
 ```bash
 npm start
 ```
@@ -63,6 +58,59 @@ npm run ios
 ```bash
 npm run web
 ```
+
+## 📲 Compilar APK/AAB para distribución
+
+### Requisitos previos
+1. Instalar EAS CLI globalmente:
+```bash
+npm install -g eas-cli
+```
+
+2. Iniciar sesión en Expo:
+```bash
+eas login
+```
+
+3. Configurar el proyecto (solo la primera vez):
+```bash
+eas build:configure
+```
+
+### Compilar APK para Android (pruebas)
+Genera un APK que puedes instalar directamente en dispositivos Android:
+```bash
+npm run build:android
+```
+O directamente:
+```bash
+eas build -p android --profile preview
+```
+
+### Compilar AAB para Google Play Store (producción)
+Genera un Android App Bundle para subir a la Play Store:
+```bash
+npm run build:production:android
+```
+O directamente:
+```bash
+eas build -p android --profile production
+```
+
+### Compilar para iOS
+```bash
+npm run build:ios
+```
+
+### Compilación local (sin servidores de Expo)
+Si prefieres compilar en tu máquina local:
+```bash
+eas build -p android --profile preview --local
+```
+> Nota: Requiere tener instalado Android Studio y el SDK de Android.
+
+### Descargar el APK
+Una vez completada la compilación, EAS te proporcionará un enlace para descargar el APK/AAB.
 
 ## 🏗️ Estructura del proyecto
 
@@ -98,7 +146,8 @@ mygym/
 │   │   └── StatsScreen.tsx
 │   ├── services/            # Servicios de datos
 │   │   ├── api/
-│   │   │   └── exerciseDbApi.ts
+│   │   │   ├── freeExerciseDbApi.ts  # API gratuita (GitHub)
+│   │   │   └── exerciseDbApi.ts       # Legacy (RapidAPI)
 │   │   └── storage/
 │   │       ├── storageService.ts
 │   │       ├── exerciseStorage.ts
@@ -171,12 +220,18 @@ Los datos se guardan localmente usando AsyncStorage con las siguientes claves:
 - `@mygym:routines` - Rutinas personalizadas
 - `@mygym:history` - Historial de ejercicios
 
-### API de ExerciseDB
+### Base de datos de ejercicios
 
-La aplicación puede funcionar sin configurar la API, pero para buscar nuevos ejercicios necesitas:
-1. Una cuenta en RapidAPI
-2. Suscripción al plan de ExerciseDB (hay planes gratuitos disponibles)
-3. Configurar la clave en el archivo `src/services/api/exerciseDbApi.ts`
+La aplicación utiliza **free-exercise-db**, una base de datos de código abierto con:
+- **800+ ejercicios** con imágenes
+- **Sin autenticación** requerida
+- **Licencia CC0** (dominio público)
+- **Datos cacheados** localmente para uso offline
+
+Los datos se cargan automáticamente desde GitHub:
+- Repositorio: https://github.com/yuhonas/free-exercise-db
+- Las imágenes se cargan desde URLs públicas
+- El caché se actualiza cada 24 horas
 
 ## 🤝 Contribuciones
 

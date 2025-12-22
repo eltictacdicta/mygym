@@ -4,6 +4,8 @@ export * from './workout';
 export * from './routine';
 export * from './history';
 
+import { Exercise } from './exercise';
+
 // Tipos de navegación
 export type RootStackParamList = {
   MainTabs: undefined;
@@ -12,6 +14,7 @@ export type RootStackParamList = {
   ExerciseDetail: { exerciseId: string };
   ExerciseHistory: { exerciseId: string };
   RoutineDetail: { routineId?: string };
+  ExercisePreview: { exercise: Exercise };
 };
 
 export type MainTabsParamList = {

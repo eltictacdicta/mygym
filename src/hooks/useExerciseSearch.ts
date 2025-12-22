@@ -7,13 +7,8 @@ export const useExerciseSearch = () => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Buscar en la API
+  // Buscar en la API (si query vacío, carga ejercicios iniciales)
   const search = useCallback(async (query: string): Promise<void> => {
-    if (!query.trim()) {
-      setResults([]);
-      return;
-    }
-
     try {
       setLoading(true);
       setError(null);
@@ -83,6 +78,20 @@ export const useExerciseSearch = () => {
     return exerciseDbApi.isConfigured();
   }, []);
 
+  // Forzar recarga desde GitHub (limpia caché)
+  const forceRefresh = useCallback(async (): Promise<void> => {
+    try {
+      setLoading(true);
+      setError(null);
+      await exerciseDbApi.forceRefresh();
+      setResults([]);
+    } catch (err: any) {
+      setError(err.message || 'Error al recargar ejercicios');
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   return {
     results,
     loading,
@@ -93,6 +102,7 @@ export const useExerciseSearch = () => {
     getExerciseById,
     clearResults,
     isApiConfigured,
+    forceRefresh,
   };
 };
 

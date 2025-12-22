@@ -26,8 +26,8 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({
       <Card.Content>
         <View style={styles.header}>
           <View style={styles.headerLeft}>
-            <Text variant="titleMedium" style={styles.date}>
-              {formattedDate}
+            <Text variant="titleMedium" style={styles.routineName}>
+              {workout.routineName || 'Entrenamiento'}
             </Text>
             {workout.completed && (
               <Chip icon="check" style={styles.completedChip} compact>
@@ -53,8 +53,8 @@ const WorkoutCard: React.FC<WorkoutCardProps> = ({
           </View>
         </View>
         
-        <Text variant="bodyMedium" style={styles.exerciseCount}>
-          {exerciseCount} {exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}
+        <Text variant="bodySmall" style={styles.date}>
+          {formattedDate} • {exerciseCount} {exerciseCount === 1 ? 'ejercicio' : 'ejercicios'}
         </Text>
         
         {workout.exercises.length > 0 && (
@@ -91,27 +91,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    marginBottom: 8,
+    marginBottom: 4,
   },
   headerLeft: {
     flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
   },
-  date: {
-    fontWeight: '600',
+  routineName: {
+    fontWeight: '700',
     marginRight: 8,
   },
+  date: {
+    color: '#666',
+    marginBottom: 8,
+  },
   completedChip: {
-    height: 24,
     backgroundColor: '#4caf50',
   },
   actions: {
     flexDirection: 'row',
-  },
-  exerciseCount: {
-    color: '#666',
-    marginBottom: 8,
   },
   exercisesList: {
     marginTop: 4,

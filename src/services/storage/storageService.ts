@@ -7,6 +7,8 @@ export const STORAGE_KEYS = {
   ROUTINES: '@mygym:routines',
   HISTORY: '@mygym:history',
   SETTINGS: '@mygym:settings',
+  APP_INITIALIZED: '@mygym:app_initialized',
+  CUSTOM_ALTERNATIVES: '@mygym:custom_alternatives',
 };
 
 // Servicio base para operaciones de AsyncStorage

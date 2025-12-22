@@ -1,18 +1,13 @@
 # 🚀 Guía de Inicio Rápido - MyGym
 
-## ⚡ Inicio rápido (3 pasos)
+## ⚡ Inicio rápido (2 pasos)
 
 ### 1. Instalar dependencias
 ```bash
 npm install
 ```
 
-### 2. Configurar API (opcional pero recomendado)
-- Abre `src/config/api.config.ts`
-- Reemplaza `'YOUR_RAPIDAPI_KEY'` con tu clave de RapidAPI
-- Ver `COMO_OBTENER_TU_CLAVE_API.md` para instrucciones detalladas
-
-### 3. Iniciar la aplicación
+### 2. Iniciar la aplicación
 ```bash
 npm start
 ```
@@ -22,15 +17,16 @@ Luego presiona:
 - `i` para iOS
 - `w` para Web
 
+**¡Eso es todo!** No necesitas configurar ninguna API key.
+
 ---
 
 ## 📱 Primer uso de la aplicación
 
-### Paso 1: Agregar ejercicios a tu biblioteca
+### Paso 1: Explorar y agregar ejercicios
 
-**Opción A: Buscar desde la API (recomendado)**
 1. Ve a **Ejercicios** (segunda pestaña)
-2. Toca **"Buscar en API"**
+2. Toca **"Explorar ejercicios"**
 3. Busca ejercicios como:
    - "bench press"
    - "squat"
@@ -38,9 +34,7 @@ Luego presiona:
    - "pull up"
 4. Toca **"Guardar"** en los que quieras usar
 
-**Opción B: Sin API**
-- Si no configuras la API, puedes agregar ejercicios manualmente más adelante
-- La app funciona perfectamente sin la API
+> 💡 Tenemos más de 800 ejercicios disponibles con imágenes, ¡todos gratuitos!
 
 ### Paso 2: Crear tu primera rutina (opcional)
 
@@ -90,8 +84,9 @@ Luego presiona:
 
 ### ✅ Ejercicios
 - Biblioteca local de ejercicios
-- Búsqueda en 11,000+ ejercicios de ExerciseDB
+- Búsqueda en 800+ ejercicios gratuitos
 - Filtros por grupo muscular y equipamiento
+- Nivel de dificultad (🟢 Principiante, 🟡 Intermedio, 🔴 Experto)
 
 ### ✅ Rutinas
 - Crea rutinas reutilizables
@@ -113,6 +108,21 @@ Luego presiona:
 
 ---
 
+## 📊 Base de datos de ejercicios
+
+La app usa **free-exercise-db**, un dataset de código abierto con:
+
+| Característica | Descripción |
+|----------------|-------------|
+| 📦 Ejercicios | 800+ ejercicios |
+| 🖼️ Imágenes | Incluidas para cada ejercicio |
+| 🔓 Autenticación | No requerida |
+| 📜 Licencia | CC0 (Dominio Público) |
+| 💾 Caché | Local (24h) |
+| 🌐 Offline | Funciona después de la primera carga |
+
+---
+
 ## 🔧 Solución de problemas comunes
 
 ### La app no inicia
@@ -123,10 +133,9 @@ npm install
 npm start
 ```
 
-### No puedo buscar ejercicios en la API
-- Verifica que configuraste tu clave en `src/config/api.config.ts`
-- Asegúrate de tener conexión a internet
-- Verifica que tu suscripción esté activa en RapidAPI
+### Los ejercicios no cargan
+- Verifica tu conexión a internet (solo necesaria la primera vez)
+- Los datos se cachean localmente después de la primera carga
 
 ### Los datos no se guardan
 - Los datos se guardan automáticamente en AsyncStorage
@@ -143,14 +152,6 @@ npm run ios
 
 ---
 
-## 📚 Recursos adicionales
-
-- `README.md` - Documentación completa
-- `COMO_OBTENER_TU_CLAVE_API.md` - Guía para configurar la API
-- `INSTRUCCIONES_API.md` - Información sobre la API de ExerciseDB
-
----
-
 ## 💡 Consejos y trucos
 
 1. **Crea rutinas para tus días de entrenamiento** - Ahorra tiempo al programar entrenamientos
@@ -163,8 +164,8 @@ npm run ios
 
 5. **Marca las series como completadas** - Solo las series completadas se registran en el historial
 
+6. **Filtra por nivel** - Encuentra ejercicios apropiados para tu experiencia
+
 ---
 
 ¡Disfruta tu entrenamiento! 💪
-
-

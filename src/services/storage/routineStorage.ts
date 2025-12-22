@@ -1,5 +1,9 @@
 import storageService, { STORAGE_KEYS } from './storageService';
 import { Routine, RoutineInput } from '../../types';
+import { DEFAULT_ROUTINES, DEFAULT_ROUTINE_IDS } from '../../config/defaultRoutines';
+
+// Clave para saber si las rutinas predefinidas ya fueron cargadas
+const ROUTINES_INITIALIZED_KEY = '@mygym:routines_initialized';
 
 class RoutineStorage {
   // Obtener todas las rutinas
@@ -81,6 +85,142 @@ class RoutineStorage {
     };
 
     return await this.saveRoutine(duplicatedRoutine);
+  }
+
+  // Verificar si las rutinas predefinidas ya fueron cargadas
+  async areDefaultRoutinesInitialized(): Promise<boolean> {
+    const initialized = await storageService.getItem<boolean>(ROUTINES_INITIALIZED_KEY);
+    return initialized === true;
+  }
+
+  // Marcar rutinas como inicializadas
+  async setDefaultRoutinesInitialized(): Promise<void> {
+    await storageService.setItem(ROUTINES_INITIALIZED_KEY, true);
+  }
+
+  // Inicializar rutinas predefinidas (solo la primera vez)
+  async initializeDefaultRoutines(): Promise<{ initialized: boolean; count: number }> {
+    const alreadyInitialized = await this.areDefaultRoutinesInitialized();
+    
+    if (alreadyInitialized) {
+      console.log('Rutinas ya inicializadas, verificando rutinas faltantes...');
+      const result = await this.syncDefaultRoutines();
+      return { initialized: false, count: result.added };
+    }
+
+    console.log('Primera ejecución, cargando rutinas predefinidas...');
+    
+    const now = new Date().toISOString();
+    let count = 0;
+
+    for (const defaultRoutine of DEFAULT_ROUTINES) {
+      const routine: Routine = {
+        id: defaultRoutine.id,
+        name: defaultRoutine.name,
+        description: defaultRoutine.description,
+        exercises: defaultRoutine.exercises,
+        color: defaultRoutine.color,
+        createdAt: now,
+        updatedAt: now,
+      };
+
+      const routines = await this.getAllRoutines();
+      routines.push(routine);
+      await storageService.setItem(STORAGE_KEYS.ROUTINES, routines);
+      count++;
+    }
+
+    console.log(`Se guardaron ${count} rutinas predefinidas`);
+    await this.setDefaultRoutinesInitialized();
+    
+    return { initialized: true, count };
+  }
+
+  // Sincronizar rutinas predefinidas (agrega las que falten)
+  async syncDefaultRoutines(): Promise<{ added: number; missing: string[] }> {
+    const savedRoutines = await this.getAllRoutines();
+    const savedIds = new Set(savedRoutines.map(r => r.id));
+    
+    // Encontrar rutinas predefinidas que no están guardadas
+    const missingIds = DEFAULT_ROUTINE_IDS.filter(id => !savedIds.has(id));
+    
+    if (missingIds.length === 0) {
+      console.log('Todas las rutinas predefinidas ya están guardadas');
+      return { added: 0, missing: [] };
+    }
+
+    console.log(`Faltan ${missingIds.length} rutinas predefinidas, agregándolas...`);
+    
+    const now = new Date().toISOString();
+    let added = 0;
+
+    for (const id of missingIds) {
+      const defaultRoutine = DEFAULT_ROUTINES.find(r => r.id === id);
+      if (defaultRoutine) {
+        const routine: Routine = {
+          id: defaultRoutine.id,
+          name: defaultRoutine.name,
+          description: defaultRoutine.description,
+          exercises: defaultRoutine.exercises,
+          color: defaultRoutine.color,
+          createdAt: now,
+          updatedAt: now,
+        };
+
+        const routines = await this.getAllRoutines();
+        routines.push(routine);
+        await storageService.setItem(STORAGE_KEYS.ROUTINES, routines);
+        added++;
+      }
+    }
+
+    console.log(`Se agregaron ${added} rutinas faltantes`);
+    return { added, missing: missingIds };
+  }
+
+  // Verificar si una rutina es predefinida
+  isDefaultRoutine(routineId: string): boolean {
+    return DEFAULT_ROUTINE_IDS.includes(routineId);
+  }
+
+  // Restaurar una rutina predefinida a su estado original
+  async restoreDefaultRoutine(routineId: string): Promise<Routine | null> {
+    if (!this.isDefaultRoutine(routineId)) {
+      console.log('No es una rutina predefinida');
+      return null;
+    }
+
+    const defaultRoutine = DEFAULT_ROUTINES.find(r => r.id === routineId);
+    if (!defaultRoutine) {
+      return null;
+    }
+
+    const now = new Date().toISOString();
+    const originalRoutine = await this.getRoutineById(routineId);
+
+    const routine: Routine = {
+      id: defaultRoutine.id,
+      name: defaultRoutine.name,
+      description: defaultRoutine.description,
+      exercises: defaultRoutine.exercises,
+      color: defaultRoutine.color,
+      createdAt: originalRoutine?.createdAt || now,
+      updatedAt: now,
+    };
+
+    const routines = await this.getAllRoutines();
+    const existingIndex = routines.findIndex(r => r.id === routineId);
+    
+    if (existingIndex >= 0) {
+      routines[existingIndex] = routine;
+    } else {
+      routines.push(routine);
+    }
+
+    await storageService.setItem(STORAGE_KEYS.ROUTINES, routines);
+    console.log(`Rutina "${routine.name}" restaurada a su estado original`);
+    
+    return routine;
   }
 }
 
